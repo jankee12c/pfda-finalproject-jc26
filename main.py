@@ -24,5 +24,9 @@ def main():
             print("Bye!")
             break
 
+        if user_input.upper() not in ("Q", "P"):
+            print("Please enter a valid keystroke.")
+            continue
+
 if __name__ == "__main__":
     main()
