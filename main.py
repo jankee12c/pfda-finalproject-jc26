@@ -8,7 +8,13 @@ def main():
     music_folder = "music"
     mp3 = [file for file in os.listdir(music_folder) if file.endswith(".mp3")]
 
-    print(mp3)
+    while True:
+        print("-------TESTING-------")
+        print("welcome to the musualizer terminal! this is before we add any visuals.")
+
+        for index, song in enumerate(mp3, start=1):
+            print(f"{index}. {song}")
+        break
 
 if __name__ == "__main__":
     main()
