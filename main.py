@@ -11,13 +11,20 @@ def main():
     SCREEN_WIDTH = 640
     SCREEN_HEIGHT = 480
     screen = pygame.display.set_mode(( SCREEN_WIDTH, SCREEN_HEIGHT))
+    pygame.display.set_caption('Musualizer')
 
     music_folder = "music"
     scene_folder = "scenes"
+    asset_folder = "assets"
     mp3 = [file for file in os.listdir(music_folder) if file.endswith(".mp3")]
     py = [file for file in os.listdir(scene_folder) if file.endswith(".py")]
-    run = True
+    assets = [file for file in os.listdir(asset_folder) if file.endswith(".png")]
 
+    for index, asset in enumerate(assets, start=1):
+        print(f"{index}. {asset}")
+    
+    
+    run = True
     while run:
 
         if not mp3: # check to see if any .mp3 files exist in music folder
@@ -42,7 +49,7 @@ def main():
             if event.type == pygame.QUIT:
                 run = False
 
-                
+        pygame.display.update()
 
         """ print("-------TESTING-------")
         print("welcome to the musualizer terminal! this is before we add any visuals.")
