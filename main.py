@@ -1,5 +1,7 @@
 import pygame
 import os
+from tkinter import *
+from tkinter import messagebox
 
 def main():
 
@@ -8,11 +10,14 @@ def main():
     music_folder = "music"
     mp3 = [file for file in os.listdir(music_folder) if file.endswith(".mp3")]
 
-
     while True:
 
-        if not mp3:
-            print("No files found!")
+        if not mp3: # check to see if any .mp3 files exist in music folder
+            title = ("No music files found!")
+            message = ("Please insert at least one .mp3 file, then relaunch the program.")
+            
+            Tk().wm_withdraw()
+            messagebox.showerror(title, message)
             break
 
         print("-------TESTING-------")
@@ -65,7 +70,7 @@ def play_music(music_folder, mp3):
             else:
                 print("Not a valid keystroke.")
 
-        for x in mp3:
+        for x in mp3: # this is so that when the last index of the list is surpassed, playback is stopped.
             if x <= last_song_check:
                 pygame.mixer.music.stop()
 
