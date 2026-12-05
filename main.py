@@ -17,7 +17,12 @@ def main():
 
         for index, song in enumerate(mp3, start=1):
             print(f"{index}. {song}")
-        break
+
+        user_input = input("Press P to start playing the songs (or Q to quit): ")
+
+        if user_input.upper() == "Q":
+            print("Bye!")
+            break
 
 if __name__ == "__main__":
     main()
