@@ -8,6 +8,9 @@ def main():
     music_folder = "music"
     mp3 = [file for file in os.listdir(music_folder) if file.endswith(".mp3")]
 
+    if not mp3:
+        print("There are no .mp3 files found!")
+
     while True:
         print("-------TESTING-------")
         print("welcome to the musualizer terminal! this is before we add any visuals.")
