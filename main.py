@@ -13,7 +13,9 @@ def main():
     screen = pygame.display.set_mode(( SCREEN_WIDTH, SCREEN_HEIGHT))
 
     music_folder = "music"
+    scene_folder = "scenes"
     mp3 = [file for file in os.listdir(music_folder) if file.endswith(".mp3")]
+    py = [file for file in os.listdir(scene_folder) if file.endswith(".py")]
     run = True
 
     while run:
@@ -26,11 +28,21 @@ def main():
             messagebox.showerror(title, message)
             break
 
+        """ if not py: # check to see if any visualizer files exist in scenes folder
+            title = ("No scene files found!")
+            message = ("Please insert at least one .py file in the music folder, then relaunch the program.")
+            
+            Tk().wm_withdraw()
+            messagebox.showerror(title, message)
+            break """
+
         for event in pygame.event.get(): # main game loop
             if event.type == pygame.MOUSEBUTTONDOWN:
                 print(event)
             if event.type == pygame.QUIT:
                 run = False
+
+                
 
         """ print("-------TESTING-------")
         print("welcome to the musualizer terminal! this is before we add any visuals.")
@@ -49,7 +61,7 @@ def main():
 
         elif user_input.upper() not in ("Q", "G"):
             print("Please enter a valid keystroke.")
-            continue """
+            continue """ # in case u forget highlight and press shift alt a to uncomment
 
 def play_music(music_folder, mp3):
 

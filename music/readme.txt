@@ -1,1 +1,1 @@
-Drag and drop your .mp3 files in this folder.
+Drag and drop your .mp3 files in this folder. Must have 1 .mp3 file in the folder to run!
