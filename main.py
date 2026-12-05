@@ -42,6 +42,8 @@ def play_music(music_folder, mp3):
         print(f"Now playing: {mp3}")
         print("Commands: (P)ause, (R)esume, (S)top, (N)ext Track: ")
 
+        last_song_check = mp3[-1]
+
         while True: 
             command = input("> ").upper()
 
@@ -59,6 +61,10 @@ def play_music(music_folder, mp3):
                 break
             else:
                 print("Not a valid keystroke.")
+
+        for x in mp3:
+            if x <= last_song_check:
+                pygame.mixer.music.stop()
 
 
 if __name__ == "__main__":
