@@ -40,6 +40,26 @@ def play_music(music_folder, mp3):
         pygame.mixer.music.play()
 
         print(f"Now playing: {mp3}")
+        print("Commands: (P)ause, (R)esume, (S)top, (N)ext Track: ")
+
+        while True: 
+            command = input("> ").upper()
+
+            if command == "P":
+                pygame.mixer.music.pause()
+                print("Song Paused.")
+            elif command == "R":
+                pygame.mixer.music.unpause()
+                print("Song Resumed.")
+            elif command == "S":
+                pygame.mixer.music.stop()
+                print("Music Stopped.")
+                return
+            elif command == "N":
+                break
+            else:
+                print("Not a valid keystroke.")
+
 
 if __name__ == "__main__":
     main()
