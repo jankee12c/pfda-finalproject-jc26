@@ -18,15 +18,28 @@ def main():
         for index, song in enumerate(mp3, start=1):
             print(f"{index}. {song}")
 
-        user_input = input("Press P to start playing the songs (or Q to quit): ")
+        user_input = input("Press G to start playing the songs (or Q to quit): ")
 
         if user_input.upper() == "Q":
             print("Bye!")
             break
 
-        if user_input.upper() not in ("Q", "P"):
+        if user_input.upper() == "G":
+            play_music(music_folder, mp3)
+
+        if user_input.upper() not in ("Q", "G"):
             print("Please enter a valid keystroke.")
             continue
+
+def play_music(music_folder, mp3):
+
+    for song in mp3:
+        file_path = os.path.join(music_folder, song)
+
+        pygame.mixer.music.load(file_path)
+        pygame.mixer.music.play()
+
+        print(f"Now playing: {mp3}")
 
 if __name__ == "__main__":
     main()
