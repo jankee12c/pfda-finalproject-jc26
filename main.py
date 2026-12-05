@@ -47,7 +47,7 @@ def play_music(music_folder, mp3):
         pygame.mixer.music.load(file_path)
         pygame.mixer.music.play()
 
-        print(f"Now playing: {mp3}")
+        print(f"Now playing: {song}")
         print("Commands: (P)ause, (R)esume, (S)top, (N)ext Track: ")
 
         last_song_check = mp3[-1]
