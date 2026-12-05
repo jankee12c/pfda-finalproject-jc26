@@ -5,12 +5,18 @@ from tkinter import messagebox
 
 def main():
 
+    pygame.init()
     pygame.mixer.init()
+
+    SCREEN_WIDTH = 640
+    SCREEN_HEIGHT = 480
+    screen = pygame.display.set_mode(( SCREEN_WIDTH, SCREEN_HEIGHT))
 
     music_folder = "music"
     mp3 = [file for file in os.listdir(music_folder) if file.endswith(".mp3")]
+    run = True
 
-    while True:
+    while run:
 
         if not mp3: # check to see if any .mp3 files exist in music folder
             title = ("No music files found!")
@@ -20,7 +26,11 @@ def main():
             messagebox.showerror(title, message)
             break
 
-        print("-------TESTING-------")
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                run = False
+
+        """ print("-------TESTING-------")
         print("welcome to the musualizer terminal! this is before we add any visuals.")
 
         for index, song in enumerate(mp3, start=1):
@@ -37,7 +47,7 @@ def main():
 
         elif user_input.upper() not in ("Q", "G"):
             print("Please enter a valid keystroke.")
-            continue
+            continue """
 
 def play_music(music_folder, mp3):
 
