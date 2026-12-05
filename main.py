@@ -6,8 +6,9 @@ def main():
     pygame.mixer.init()
 
     music_folder = "music"
-    if os.path.isdir(music_folder):
-        print("hey this works!")
+    mp3 = [file for file in os.listdir(music_folder) if file.endswith(".mp3")]
+
+    print(mp3)
 
 if __name__ == "__main__":
     main()
