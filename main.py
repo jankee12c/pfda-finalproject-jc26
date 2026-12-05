@@ -26,7 +26,9 @@ def main():
             messagebox.showerror(title, message)
             break
 
-        for event in pygame.event.get():
+        for event in pygame.event.get(): # main game loop
+            if event.type == pygame.MOUSEBUTTONDOWN:
+                print(event)
             if event.type == pygame.QUIT:
                 run = False
 
