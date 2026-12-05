@@ -14,7 +14,7 @@ def main():
 
         if not mp3: # check to see if any .mp3 files exist in music folder
             title = ("No music files found!")
-            message = ("Please insert at least one .mp3 file, then relaunch the program.")
+            message = ("Please insert at least one .mp3 file in the music folder, then relaunch the program.")
             
             Tk().wm_withdraw()
             messagebox.showerror(title, message)
