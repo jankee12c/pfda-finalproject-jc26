@@ -3,26 +3,37 @@ import os
 from tkinter import *
 from tkinter import messagebox
 
+pygame.init()
+pygame.mixer.init()
+
+SCREEN_WIDTH = 640
+SCREEN_HEIGHT = 480
+screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+pygame.display.set_caption('Musualizer')
+
+music_folder = "music"
+scene_folder = "scenes"
+asset_folder = "assets"
+mp3 = [file for file in os.listdir(music_folder) if file.endswith(".mp3")]
+py = [file for file in os.listdir(scene_folder) if file.endswith(".py")]
+assets = [file for file in os.listdir(asset_folder) if file.endswith(".png")]
+
+class Button():
+    def __init__(self, x, y, img, size=13):
+        self.img = pygame.transform.scale_by(img, size)
+        self.rect = self.img.get_rect()
+        self.rect.topleft = (x, y)
+
+    def draw(self):
+        screen.blit(self.img, (self.rect.x, self.rect.y))
+
 def main():
 
-    pygame.init()
-    pygame.mixer.init()
+    start_img = pygame.image.load(os.path.join(asset_folder, assets[0])).convert_alpha()
+    exit_img = pygame.image.load(os.path.join(asset_folder, assets[1])).convert_alpha()
 
-    SCREEN_WIDTH = 640
-    SCREEN_HEIGHT = 480
-    screen = pygame.display.set_mode(( SCREEN_WIDTH, SCREEN_HEIGHT))
-    pygame.display.set_caption('Musualizer')
-
-    music_folder = "music"
-    scene_folder = "scenes"
-    asset_folder = "assets"
-    mp3 = [file for file in os.listdir(music_folder) if file.endswith(".mp3")]
-    py = [file for file in os.listdir(scene_folder) if file.endswith(".py")]
-    assets = [file for file in os.listdir(asset_folder) if file.endswith(".png")]
-
-    for index, asset in enumerate(assets, start=1):
-        print(f"{index}. {asset}")
-    
+    start_button = Button(55, 300, start_img)
+    exit_button = Button(450, 300, exit_img)
     
     run = True
     while run:
@@ -42,6 +53,10 @@ def main():
             Tk().wm_withdraw()
             messagebox.showerror(title, message)
             break """
+
+        screen.fill((200, 250, 150))
+        start_button.draw()
+        exit_button.draw()
 
         for event in pygame.event.get(): # main game loop
             if event.type == pygame.MOUSEBUTTONDOWN:
