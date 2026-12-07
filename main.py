@@ -25,8 +25,16 @@ class Button():
         self.img = pygame.transform.scale(img, (int(width * scale), int(height * scale)))
         self.rect = self.img.get_rect()
         self.rect.topleft = (x, y)
+        self.clicked = False
 
     def draw(self):
+        pos = pygame.mouse.get_pos()
+        if self.rect.collidepoint(pos):
+            if pygame.mouse.get_pressed()[0] == 1 and self.clicked == False:
+                self.clicked = True
+                print('CLicked')
+        if pygame.mouse.get_pressed()[0] == 0:
+            self.clicked = False
         screen.blit(self.img, (self.rect.x, self.rect.y))
 
 def main():
@@ -67,7 +75,7 @@ def main():
 
         pygame.display.update()
 
-        print("-------TESTING-------")
+        """ print("-------TESTING-------")
         print("welcome to the musualizer terminal! this is before we add any visuals.")
 
         for index, song in enumerate(mp3, start=1):
@@ -84,7 +92,7 @@ def main():
 
         elif user_input.upper() not in ("Q", "G"):
             print("Please enter a valid keystroke.")
-            continue # in case u forget highlight and press shift alt a to uncomment
+            continue # in case u forget highlight and press shift alt a to uncomment """
 
 def play_music(music_folder, mp3):
 
