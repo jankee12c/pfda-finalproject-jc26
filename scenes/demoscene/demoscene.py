@@ -1,6 +1,6 @@
 import math
 
-FPS = 12
+FPS = 6
 clock = pygame.time.Clock()
 clock.tick(FPS)
 
@@ -15,9 +15,10 @@ mg3 = pygame.image.load(os.path.join(scene_dir, "mg3.png")).convert_alpha()
 mg1 = pygame.transform.scale(mg1, (int(mg1.get_width() * (SCREEN_HEIGHT / mg1.get_height())), SCREEN_HEIGHT))
 mg2 = pygame.transform.scale(mg2, (int(mg2.get_width() * (SCREEN_HEIGHT / mg2.get_height())), SCREEN_HEIGHT))
 mg3 = pygame.transform.scale(mg3, (int(mg3.get_width() * (SCREEN_HEIGHT / mg3.get_height())), SCREEN_HEIGHT))
+mg_list = [mg1, mg2, mg3]
 
 # midground elements
-screen.blit(mg1)
+screen.blit(mg_list[0])
 
 # foreground elements
 tiles = math.ceil(SCREEN_WIDTH / fg_width) + 1
@@ -33,4 +34,5 @@ if abs(scroll) > fg_width:
 
 globals()["scroll"] = scroll
 
+pygame.display.flip()
 pygame.display.update
