@@ -1,6 +1,5 @@
-import pygame, sys
+import pygame
 import os
-import subprocess
 from tkinter import *
 from tkinter import messagebox
 
@@ -9,8 +8,6 @@ pygame.mixer.init()
 
 SCREEN_WIDTH = 640
 SCREEN_HEIGHT = 480
-clock = pygame.time.Clock()
-FPS = 60
 screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 pygame.display.set_caption('Musualizer')
 
@@ -74,7 +71,6 @@ def main():
             messagebox.showerror(title, message)
             break
         
-        clock.tick(FPS)
         screen.fill((0, 0, 0))
 
         if start_button.draw() == True:
