@@ -19,8 +19,10 @@ py = [file for file in os.listdir(scene_folder) if file.endswith(".py")]
 assets = [file for file in os.listdir(asset_folder) if file.endswith(".png")]
 
 class Button():
-    def __init__(self, x, y, img, size=13):
-        self.img = pygame.transform.scale_by(img, size)
+    def __init__(self, x, y, img, scale):
+        width = img.get_width()
+        height = img.get_height()
+        self.img = pygame.transform.scale(img, (int(width * scale), int(height * scale)))
         self.rect = self.img.get_rect()
         self.rect.topleft = (x, y)
 
@@ -32,8 +34,8 @@ def main():
     start_img = pygame.image.load(os.path.join(asset_folder, assets[0])).convert_alpha()
     exit_img = pygame.image.load(os.path.join(asset_folder, assets[1])).convert_alpha()
 
-    start_button = Button(55, 300, start_img)
-    exit_button = Button(450, 300, exit_img)
+    start_button = Button(55, 300, start_img, 12)
+    exit_button = Button(450, 300, exit_img, 12)
     
     run = True
     while run:
@@ -48,13 +50,12 @@ def main():
 
         """ if not py: # check to see if any visualizer files exist in scenes folder
             title = ("No scene files found!")
-            message = ("Please insert at least one .py file in the music folder, then relaunch the program.")
+            message = ("Please insert at least one scene file (in .py) in the music folder, then relaunch the program.")
             
             Tk().wm_withdraw()
             messagebox.showerror(title, message)
             break """
 
-        screen.fill((200, 250, 150))
         start_button.draw()
         exit_button.draw()
 
@@ -66,7 +67,7 @@ def main():
 
         pygame.display.update()
 
-        """ print("-------TESTING-------")
+        print("-------TESTING-------")
         print("welcome to the musualizer terminal! this is before we add any visuals.")
 
         for index, song in enumerate(mp3, start=1):
@@ -83,9 +84,15 @@ def main():
 
         elif user_input.upper() not in ("Q", "G"):
             print("Please enter a valid keystroke.")
-            continue """ # in case u forget highlight and press shift alt a to uncomment
+            continue # in case u forget highlight and press shift alt a to uncomment
 
 def play_music(music_folder, mp3):
+
+    skipb_img = pygame.image.load(os.path.join(asset_folder, assets[2])).convert_alpha()
+    pause_img = pygame.image.load(os.path.join(asset_folder, assets[3])).convert_alpha()
+    play_img = pygame.image.load(os.path.join(asset_folder, assets[4])).convert_alpha()
+    stop_img = pygame.image.load(os.path.join(asset_folder, assets[5])).convert_alpha()
+    skipf_img = pygame.image.load(os.path.join(asset_folder, assets[6])).convert_alpha()
 
     for song in mp3:
         file_path = os.path.join(music_folder, song)
@@ -93,7 +100,7 @@ def play_music(music_folder, mp3):
         pygame.mixer.music.load(file_path)
         pygame.mixer.music.play()
 
-        print(f"Now playing: {song}")
+        print(f"Now playing: {song}") # idea: add text that scrolls like a marquee displaying the song title.
         print("Commands: (P)ause, (R)esume, (S)top, (N)ext Track: ")
 
         last_song_check = mp3[-1]
@@ -112,6 +119,7 @@ def play_music(music_folder, mp3):
                 print("Music Stopped.")
                 return
             elif command == "N":
+                index = (index + 1) % len(mp3)
                 break
             else:
                 print("Not a valid keystroke.")
