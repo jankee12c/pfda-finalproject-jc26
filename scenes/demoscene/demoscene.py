@@ -1,3 +1,7 @@
 
 screen.fill((0, 0, 0))
-pygame.draw.rect(screen, (255, 0, 0), (200, 100, 150, 150), width = 1)
+fg = pygame.image.load(os.path.join(scene_dir, "triangles.png")).convert_alpha()
+
+screen.blit(fg, (0, 0))
+
+pygame.display.update

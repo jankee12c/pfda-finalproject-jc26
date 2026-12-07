@@ -9,6 +9,8 @@ pygame.mixer.init()
 
 SCREEN_WIDTH = 640
 SCREEN_HEIGHT = 480
+clock = pygame.time.Clock()
+FPS = 60
 screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 pygame.display.set_caption('Musualizer')
 
@@ -72,6 +74,7 @@ def main():
             messagebox.showerror(title, message)
             break
         
+        clock.tick(FPS)
         screen.fill((0, 0, 0))
 
         if start_button.draw() == True:
@@ -109,6 +112,8 @@ def play_music(music_folder, mp3, scene):
         pygame.mixer.music.play()
 
         index = 0
+
+        scene_dir = os.path.dirname(py[0]) if py else "" # make sure to call scene_dir when loading assets from your scene folder!
 
         playing = True
         while playing: # idea: add text that scrolls like a marquee displaying the song title.
