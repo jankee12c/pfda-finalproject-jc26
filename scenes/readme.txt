@@ -1,1 +1,1 @@
-Drag and drop any scene files in this folder. Must be a .py file and has to work in 640x480. Must have 1 scene file in the folder to run!
+Drag and drop any scene folders in this folder. Must be a .py file and has to work in 640x480. Must have 1 scene file in the folder to run!
