@@ -66,11 +66,13 @@ def main():
             Tk().wm_withdraw()
             messagebox.showerror(title, message)
             break """
+        
+        screen.fill((0, 0, 0))
 
         if start_button.draw() == True:
-            print("test! initialize music player!")
+            play_music(music_folder, mp3)
         if exit_button.draw() == True:
-            break
+            run = False
 
         for event in pygame.event.get(): # main game loop
             if event.type == pygame.MOUSEBUTTONDOWN:
@@ -107,18 +109,40 @@ def play_music(music_folder, mp3):
     stop_img = pygame.image.load(os.path.join(asset_folder, assets[5])).convert_alpha()
     skipf_img = pygame.image.load(os.path.join(asset_folder, assets[6])).convert_alpha()
 
+    skipb_button = Button(85, 300, skipb_img, 8)
+    pause_button = Button(170, 300, pause_img, 8)
+    play_button = Button(290, 300, play_img, 12)
+    stop_button = Button(420, 300, stop_img, 8)
+    skipf_button = Button(510, 300, skipf_img, 8)
+
     for song in mp3:
         file_path = os.path.join(music_folder, song)
 
         pygame.mixer.music.load(file_path)
         pygame.mixer.music.play()
 
-        print(f"Now playing: {song}") # idea: add text that scrolls like a marquee displaying the song title.
-        print("Commands: (P)ause, (R)esume, (S)top, (N)ext Track: ")
+        """ print(f"Now playing: {song}") # idea: add text that scrolls like a marquee displaying the song title.
+        print("Commands: (P)ause, (R)esume, (S)top, (N)ext Track: ") """
 
         last_song_check = mp3[-1]
 
-        while True: 
+        playing = True
+        while playing:
+            screen.fill((0, 0, 0))
+
+            skipb_button.draw()
+            pause_button.draw()
+            play_button.draw()
+            stop_button.draw()
+            skipf_button.draw()
+
+            for event in pygame.event.get():
+                if event.type == pygame.QUIT:
+                    pygame.quit()
+
+            pygame.display.update()
+
+        """ while True: 
             command = input("> ").upper()
 
             if command == "P":
@@ -135,7 +159,7 @@ def play_music(music_folder, mp3):
                 index = (index + 1) % len(mp3)
                 break
             else:
-                print("Not a valid keystroke.")
+                print("Not a valid keystroke.") """
 
         for x in mp3: # this is so that when the last index of the list is surpassed, playback is stopped.
             if x <= last_song_check:
