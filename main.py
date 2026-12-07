@@ -84,25 +84,6 @@ def main():
 
         pygame.display.update()
 
-        """ print("-------TESTING-------")
-        print("welcome to the musualizer terminal! this is before we add any visuals.")
-
-        for index, song in enumerate(mp3, start=1):
-            print(f"{index}. {song}")
-
-        user_input = input("Press G to start playing the songs (or Q to quit): ")
-
-        if user_input.upper() == "Q":
-            print("Bye!")
-            break
-
-        elif user_input.upper() == "G":
-            play_music(music_folder, mp3)
-
-        elif user_input.upper() not in ("Q", "G"):
-            print("Please enter a valid keystroke.")
-            continue # in case u forget highlight and press shift alt a to uncomment """
-
 def play_music(music_folder, mp3):
 
     skipb_img = pygame.image.load(os.path.join(asset_folder, assets[2])).convert_alpha()
@@ -123,7 +104,6 @@ def play_music(music_folder, mp3):
         pygame.mixer.music.load(file_path)
         pygame.mixer.music.play()
 
-        last_song_check = mp3[-1]
         index = 0
 
         playing = True
@@ -132,17 +112,19 @@ def play_music(music_folder, mp3):
 
             if skipb_button.draw() == True:
                 index = (index - 1) % len(mp3)
-                break
+                pygame.mixer.music.load(os.path.join(music_folder, mp3[index]))
+                pygame.mixer.music.play()
             if pause_button.draw() == True:
                 pygame.mixer.music.pause()
             if play_button.draw() == True:
                 pygame.mixer.music.unpause()
             if stop_button.draw() == True:
                 pygame.mixer.music.stop()
-                break
+                return
             if skipf_button.draw() == True:
                 index = (index + 1) % len(mp3)
-                break
+                pygame.mixer.music.load(os.path.join(music_folder, mp3[index]))
+                pygame.mixer.music.play()
 
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
@@ -150,9 +132,6 @@ def play_music(music_folder, mp3):
 
             pygame.display.update()
 
-        for x in mp3: # this is so that when the last index of the list is surpassed, playback is stopped.
-            if x <= last_song_check:
-                pygame.mixer.music.stop()
 
 
 if __name__ == "__main__":
