@@ -12,9 +12,9 @@ fg_width = fg.get_width()
 mg1 = pygame.image.load(os.path.join(scene_dir, "mg1.png")).convert_alpha()
 mg2 = pygame.image.load(os.path.join(scene_dir, "mg2.png")).convert_alpha()
 mg3 = pygame.image.load(os.path.join(scene_dir, "mg3.png")).convert_alpha()
-mg1 = pygame.transform.scale(mg1, (int(fg.get_width() * (SCREEN_HEIGHT / mg1.get_height())), SCREEN_HEIGHT))
-mg2 = pygame.transform.scale(mg2, (int(fg.get_width() * (SCREEN_HEIGHT / mg2.get_height())), SCREEN_HEIGHT))
-mg3 = pygame.transform.scale(mg3, (int(fg.get_width() * (SCREEN_HEIGHT / mg3.get_height())), SCREEN_HEIGHT))
+mg1 = pygame.transform.scale(mg1, (int(mg1.get_width() * (SCREEN_HEIGHT / mg1.get_height())), SCREEN_HEIGHT))
+mg2 = pygame.transform.scale(mg2, (int(mg2.get_width() * (SCREEN_HEIGHT / mg2.get_height())), SCREEN_HEIGHT))
+mg3 = pygame.transform.scale(mg3, (int(mg3.get_width() * (SCREEN_HEIGHT / mg3.get_height())), SCREEN_HEIGHT))
 
 # midground elements
 screen.blit(mg1)
