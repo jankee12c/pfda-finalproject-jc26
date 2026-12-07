@@ -75,8 +75,8 @@ def main():
         screen.fill((0, 0, 0))
 
         if start_button.draw() == True:
-            load_scene(py)
-            play_music(music_folder, mp3)
+            scene = load_scene(py)
+            play_music(music_folder, mp3, scene)
             start_button.draw() == False
             exit_button.draw() == False
         if exit_button.draw() == True:
@@ -88,7 +88,7 @@ def main():
 
         pygame.display.update()
 
-def play_music(music_folder, mp3):
+def play_music(music_folder, mp3, scene):
 
     skipb_img = pygame.image.load(os.path.join(asset_folder, assets[2])).convert_alpha()
     pause_img = pygame.image.load(os.path.join(asset_folder, assets[3])).convert_alpha()
@@ -129,6 +129,8 @@ def play_music(music_folder, mp3):
                 index = (index + 1) % len(mp3)
                 pygame.mixer.music.load(os.path.join(music_folder, mp3[index]))
                 pygame.mixer.music.play()
+            if scene:
+                exec(scene)
 
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
@@ -137,16 +139,7 @@ def play_music(music_folder, mp3):
             pygame.display.update()
 
 def load_scene(py):
-
-    if py:
-        file_path = os.path.join(py[0])
-        subprocess.Popen([sys.executable, file_path])
-
-    for event in pygame.event.get():
-        if event.type == pygame.QUIT:
-            pygame.quit()
-    
-    pygame.display.update()
+    return open(py[0]).read() if py else ""
 
 if __name__ == "__main__":
     main()
