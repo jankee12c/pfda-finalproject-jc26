@@ -71,6 +71,8 @@ def main():
 
         if start_button.draw() == True:
             play_music(music_folder, mp3)
+            start_button.draw() == False
+            exit_button.draw() == False
         if exit_button.draw() == True:
             run = False
 
@@ -109,11 +111,11 @@ def play_music(music_folder, mp3):
     stop_img = pygame.image.load(os.path.join(asset_folder, assets[5])).convert_alpha()
     skipf_img = pygame.image.load(os.path.join(asset_folder, assets[6])).convert_alpha()
 
-    skipb_button = Button(85, 300, skipb_img, 8)
-    pause_button = Button(170, 300, pause_img, 8)
-    play_button = Button(290, 300, play_img, 12)
-    stop_button = Button(420, 300, stop_img, 8)
-    skipf_button = Button(510, 300, skipf_img, 8)
+    skipb_button = Button(73, 316, skipb_img, 8)
+    pause_button = Button(165, 316, pause_img, 8)
+    play_button = Button(265, 300, play_img, 12)
+    stop_button = Button(395, 316, stop_img, 8)
+    skipf_button = Button(487, 316, skipf_img, 8)
 
     for song in mp3:
         file_path = os.path.join(music_folder, song)
@@ -121,45 +123,32 @@ def play_music(music_folder, mp3):
         pygame.mixer.music.load(file_path)
         pygame.mixer.music.play()
 
-        """ print(f"Now playing: {song}") # idea: add text that scrolls like a marquee displaying the song title.
-        print("Commands: (P)ause, (R)esume, (S)top, (N)ext Track: ") """
-
         last_song_check = mp3[-1]
+        index = 0
 
         playing = True
-        while playing:
+        while playing: # idea: add text that scrolls like a marquee displaying the song title.
             screen.fill((0, 0, 0))
 
-            skipb_button.draw()
-            pause_button.draw()
-            play_button.draw()
-            stop_button.draw()
-            skipf_button.draw()
+            if skipb_button.draw() == True:
+                index = (index - 1) % len(mp3)
+                break
+            if pause_button.draw() == True:
+                pygame.mixer.music.pause()
+            if play_button.draw() == True:
+                pygame.mixer.music.unpause()
+            if stop_button.draw() == True:
+                pygame.mixer.music.stop()
+                break
+            if skipf_button.draw() == True:
+                index = (index + 1) % len(mp3)
+                break
 
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
                     pygame.quit()
 
             pygame.display.update()
-
-        """ while True: 
-            command = input("> ").upper()
-
-            if command == "P":
-                pygame.mixer.music.pause()
-                print("Song Paused.")
-            elif command == "R":
-                pygame.mixer.music.unpause()
-                print("Song Resumed.")
-            elif command == "S":
-                pygame.mixer.music.stop()
-                print("Music Stopped.")
-                return
-            elif command == "N":
-                index = (index + 1) % len(mp3)
-                break
-            else:
-                print("Not a valid keystroke.") """
 
         for x in mp3: # this is so that when the last index of the list is surpassed, playback is stopped.
             if x <= last_song_check:
