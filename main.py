@@ -28,14 +28,17 @@ class Button():
         self.clicked = False
 
     def draw(self):
+        action = False
         pos = pygame.mouse.get_pos()
         if self.rect.collidepoint(pos):
             if pygame.mouse.get_pressed()[0] == 1 and self.clicked == False:
                 self.clicked = True
-                print('CLicked')
+                action = True
         if pygame.mouse.get_pressed()[0] == 0:
             self.clicked = False
         screen.blit(self.img, (self.rect.x, self.rect.y))
+
+        return action
 
 def main():
 
@@ -64,8 +67,10 @@ def main():
             messagebox.showerror(title, message)
             break """
 
-        start_button.draw()
-        exit_button.draw()
+        if start_button.draw() == True:
+            print("test! initialize music player!")
+        if exit_button.draw() == True:
+            break
 
         for event in pygame.event.get(): # main game loop
             if event.type == pygame.MOUSEBUTTONDOWN:
