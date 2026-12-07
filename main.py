@@ -16,7 +16,11 @@ music_folder = "music"
 scene_folder = "scenes"
 asset_folder = "assets"
 mp3 = [file for file in os.listdir(music_folder) if file.endswith(".mp3")]
-py = [file for file in os.listdir(scene_folder) if file.endswith(".py")]
+py = [
+    os.path.join(root, file) 
+    for root, _, files in os.walk(scene_folder) 
+    for file in files 
+    if file.endswith(".py")]
 assets = [file for file in os.listdir(asset_folder) if file.endswith(".png")]
 
 class Button():
@@ -71,7 +75,7 @@ def main():
         screen.fill((0, 0, 0))
 
         if start_button.draw() == True:
-            load_scene(scene_folder, py)
+            load_scene(py)
             play_music(music_folder, mp3)
             start_button.draw() == False
             exit_button.draw() == False
@@ -132,10 +136,10 @@ def play_music(music_folder, mp3):
 
             pygame.display.update()
 
-def load_scene(scene_folder, py):
+def load_scene(py):
 
     if py:
-        file_path = os.path.join(scene_folder, py[0])
+        file_path = os.path.join(py[0])
         subprocess.Popen([sys.executable, file_path])
 
     for event in pygame.event.get():
