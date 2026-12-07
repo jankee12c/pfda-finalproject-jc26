@@ -1,5 +1,6 @@
-import pygame
+import pygame, sys
 import os
+import subprocess
 from tkinter import *
 from tkinter import messagebox
 
@@ -59,17 +60,18 @@ def main():
             messagebox.showerror(title, message)
             break
 
-        """ if not py: # check to see if any visualizer files exist in scenes folder
+        if not py: # check to see if any visualizer files exist in scenes folder
             title = ("No scene files found!")
             message = ("Please insert at least one scene file (in .py) in the music folder, then relaunch the program.")
             
             Tk().wm_withdraw()
             messagebox.showerror(title, message)
-            break """
+            break
         
         screen.fill((0, 0, 0))
 
         if start_button.draw() == True:
+            load_scene(scene_folder, py)
             play_music(music_folder, mp3)
             start_button.draw() == False
             exit_button.draw() == False
@@ -77,8 +79,6 @@ def main():
             run = False
 
         for event in pygame.event.get(): # main game loop
-            if event.type == pygame.MOUSEBUTTONDOWN:
-                print(event)
             if event.type == pygame.QUIT:
                 run = False
 
@@ -94,7 +94,7 @@ def play_music(music_folder, mp3):
 
     skipb_button = Button(73, 316, skipb_img, 8)
     pause_button = Button(165, 316, pause_img, 8)
-    play_button = Button(265, 300, play_img, 12)
+    play_button = Button(260, 300, play_img, 12)
     stop_button = Button(395, 316, stop_img, 8)
     skipf_button = Button(487, 316, skipf_img, 8)
 
@@ -132,7 +132,17 @@ def play_music(music_folder, mp3):
 
             pygame.display.update()
 
+def load_scene(scene_folder, py):
 
+    if py:
+        file_path = os.path.join(scene_folder, py[0])
+        subprocess.Popen([sys.executable, file_path])
+
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            pygame.quit()
+    
+    pygame.display.update()
 
 if __name__ == "__main__":
     main()
