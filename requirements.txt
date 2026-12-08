@@ -1,0 +1,1 @@
+pygame - a core library for this project. this handles the UI elements and the music playback function.
