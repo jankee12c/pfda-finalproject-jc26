@@ -20,10 +20,25 @@ mg_list = [mg1, mg2, mg3]
 bg1 = pygame.image.load(os.path.join(scene_dir, "bg1.png")).convert_alpha()
 bg1 = pygame.transform.scale(bg1, (int(bg1.get_width() * (SCREEN_HEIGHT / bg1.get_height())), SCREEN_HEIGHT))
 
+an0 = pygame.image.load(os.path.join(scene_dir, "an0.png")).convert_alpha()
+an1 = pygame.image.load(os.path.join(scene_dir, "an1.png")).convert_alpha()
+an2 = pygame.image.load(os.path.join(scene_dir, "an2.png")).convert_alpha()
+an3 = pygame.image.load(os.path.join(scene_dir, "an3.png")).convert_alpha()
+an4 = pygame.image.load(os.path.join(scene_dir, "an4.png")).convert_alpha()
+
+an0 = pygame.transform.scale(an0, (int(an0.get_width() * (SCREEN_HEIGHT / an0.get_height())), SCREEN_HEIGHT))
+an1 = pygame.transform.scale(an1, (int(an1.get_width() * (SCREEN_HEIGHT / an1.get_height())), SCREEN_HEIGHT))
+an2 = pygame.transform.scale(an2, (int(an2.get_width() * (SCREEN_HEIGHT / an2.get_height())), SCREEN_HEIGHT))
+an3 = pygame.transform.scale(an3, (int(an3.get_width() * (SCREEN_HEIGHT / an3.get_height())), SCREEN_HEIGHT))
+an4 = pygame.transform.scale(an4, (int(an4.get_width() * (SCREEN_HEIGHT / an4.get_height())), SCREEN_HEIGHT))
+
+
 screen.fill((0, 0, 0))
 
-# background elements
+# background element
 screen.blit(bg1)
+
+# comet animation
 
 # midground elements
 i = (pygame.time.get_ticks() // FPS) % len(mg_list) 
