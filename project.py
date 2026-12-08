@@ -129,6 +129,7 @@ def play_music(music_folder, mp3, scene):
                 pygame.mixer.music.stop()
                 return
             if skipf_button.draw() == True:
+                skipf_button.frame = 0
                 index = (index + 1) % len(mp3)
                 pygame.mixer.music.load(os.path.join(music_folder, mp3[index]))
                 pygame.mixer.music.play()

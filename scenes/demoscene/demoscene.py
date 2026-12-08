@@ -1,6 +1,6 @@
 import math
 
-FPS = 3
+FPS = 6
 clock = pygame.time.Clock()
 clock.tick(FPS)
 
@@ -25,13 +25,12 @@ an1 = pygame.image.load(os.path.join(scene_dir, "an1.png")).convert_alpha()
 an2 = pygame.image.load(os.path.join(scene_dir, "an2.png")).convert_alpha()
 an3 = pygame.image.load(os.path.join(scene_dir, "an3.png")).convert_alpha()
 an4 = pygame.image.load(os.path.join(scene_dir, "an4.png")).convert_alpha()
-
 an0 = pygame.transform.scale(an0, (int(an0.get_width() * (SCREEN_HEIGHT / an0.get_height())), SCREEN_HEIGHT))
 an1 = pygame.transform.scale(an1, (int(an1.get_width() * (SCREEN_HEIGHT / an1.get_height())), SCREEN_HEIGHT))
 an2 = pygame.transform.scale(an2, (int(an2.get_width() * (SCREEN_HEIGHT / an2.get_height())), SCREEN_HEIGHT))
 an3 = pygame.transform.scale(an3, (int(an3.get_width() * (SCREEN_HEIGHT / an3.get_height())), SCREEN_HEIGHT))
 an4 = pygame.transform.scale(an4, (int(an4.get_width() * (SCREEN_HEIGHT / an4.get_height())), SCREEN_HEIGHT))
-
+an_list = [an0, an1, an2, an3, an4]
 
 screen.fill((0, 0, 0))
 
@@ -39,10 +38,14 @@ screen.fill((0, 0, 0))
 screen.blit(bg1)
 
 # comet animation
+frame = getattr(skipf_button, "frame", 5)
+if frame < len(an_list):
+    screen.blit(an_list[frame], (0, 0))
+    skipf_button.frame = frame + 1
 
 # midground elements
-i = (pygame.time.get_ticks() // FPS) % len(mg_list) 
-screen.blit(mg_list[i])
+in_m = (pygame.time.get_ticks() // FPS) % len(mg_list) 
+screen.blit(mg_list[in_m])
 
 # foreground elements
 tiles = math.ceil(SCREEN_WIDTH / fg_width) + 1
