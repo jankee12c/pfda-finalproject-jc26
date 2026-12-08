@@ -1,8 +1,9 @@
 import math
+import time
 
 FPS = 6
 clock = pygame.time.Clock()
-clock.tick(FPS)
+dt = clock.tick(FPS)
 
 # god this code looks horrendous.. i don't know how to shorten this.
 fg = pygame.image.load(os.path.join(scene_dir, "triangles.png")).convert_alpha()

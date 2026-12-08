@@ -110,7 +110,6 @@ def play_music(music_folder, mp3, scene):
         index = 0
 
         scene_dir = os.path.dirname(py[0]) if py else "" # make sure to call scene_dir when loading assets from your scene folder!
-        keys = pygame.key.get_pressed()
 
         playing = True
         while playing:
@@ -129,7 +128,7 @@ def play_music(music_folder, mp3, scene):
                 pygame.mixer.music.stop()
                 return
             if skipf_button.draw() == True:
-                skipf_button.frame = 0
+                skipf_button.frame = 0 # this is just in case you want something to happen when you press a button (use this since without it the anim. trigger will prevent the button from working.)
                 index = (index + 1) % len(mp3)
                 pygame.mixer.music.load(os.path.join(music_folder, mp3[index]))
                 pygame.mixer.music.play()
@@ -137,11 +136,6 @@ def play_music(music_folder, mp3, scene):
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
                     pygame.quit()
-                if event.type == pygame.KEYDOWN:
-                    if event.key == pygame.K_e:
-                        print("e")
-                    if event.key == pygame.K_q:
-                        print("q")
 
             pygame.display.update()
 
