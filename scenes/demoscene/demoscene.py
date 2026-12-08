@@ -17,7 +17,13 @@ mg2 = pygame.transform.scale(mg2, (int(mg2.get_width() * (SCREEN_HEIGHT / mg2.ge
 mg3 = pygame.transform.scale(mg3, (int(mg3.get_width() * (SCREEN_HEIGHT / mg3.get_height())), SCREEN_HEIGHT))
 mg_list = [mg1, mg2, mg3]
 
+bg1 = pygame.image.load(os.path.join(scene_dir, "bg1.png")).convert_alpha()
+bg1 = pygame.transform.scale(bg1, (int(bg1.get_width() * (SCREEN_HEIGHT / bg1.get_height())), SCREEN_HEIGHT))
+
 screen.fill((0, 0, 0))
+
+# background elements
+screen.blit(bg1)
 
 # midground elements
 i = (pygame.time.get_ticks() // FPS) % len(mg_list) 
