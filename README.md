@@ -1,7 +1,5 @@
 # Musualizer!
 
-https://youtu.be/gAdSK1d9sik
-
 https://github.com/jankee12c/pfda-finalproject-jc26/tree/main
 
 Welcome to the Musualizer (Music-Visualizer!) This program not only functions as a music player, it also acts as a visualizer that shows computer generated
