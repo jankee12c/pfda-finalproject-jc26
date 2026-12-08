@@ -110,6 +110,7 @@ def play_music(music_folder, mp3, scene):
         index = 0
 
         scene_dir = os.path.dirname(py[0]) if py else "" # make sure to call scene_dir when loading assets from your scene folder!
+        keys = pygame.key.get_pressed()
 
         playing = True
         while playing:
@@ -135,6 +136,11 @@ def play_music(music_folder, mp3, scene):
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
                     pygame.quit()
+                if event.type == pygame.KEYDOWN:
+                    if event.key == pygame.K_e:
+                        print("e")
+                    if event.key == pygame.K_q:
+                        print("q")
 
             pygame.display.update()
 
