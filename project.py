@@ -51,6 +51,9 @@ def main():
 
     start_button = Button(55, 300, start_img, 12)
     exit_button = Button(450, 300, exit_img, 12)
+
+    title_screen = pygame.image.load(os.path.join(asset_folder, assets[7])).convert_alpha()
+    title_screen = pygame.transform.scale(title_screen, (int(title_screen.get_width() * (SCREEN_HEIGHT / title_screen.get_height())), SCREEN_HEIGHT))
     
     run = True
     while run:
@@ -71,13 +74,13 @@ def main():
             messagebox.showerror(title, message)
             break
         
-        screen.fill((0, 0, 0))
+        screen.blit(title_screen)
 
         if start_button.draw() == True:
             scene = load_scene(py)
-            play_music(music_folder, mp3, scene)
             start_button.draw() == False
             exit_button.draw() == False
+            play_music(music_folder, mp3, scene)
         if exit_button.draw() == True:
             run = False
 
@@ -107,7 +110,7 @@ def play_music(music_folder, mp3, scene):
         pygame.mixer.music.load(file_path)
         pygame.mixer.music.play()
 
-        index = 0
+        index = 1
 
         scene_dir = os.path.dirname(py[0]) if py else "" # make sure to call scene_dir when loading assets from your scene folder!
 

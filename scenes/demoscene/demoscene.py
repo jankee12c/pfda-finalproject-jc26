@@ -1,5 +1,4 @@
 import math
-import time
 
 FPS = 6
 clock = pygame.time.Clock()
