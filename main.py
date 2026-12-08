@@ -112,8 +112,9 @@ def play_music(music_folder, mp3, scene):
         scene_dir = os.path.dirname(py[0]) if py else "" # make sure to call scene_dir when loading assets from your scene folder!
 
         playing = True
-        while playing: # idea: add text that scrolls like a marquee displaying the song title.
-            screen.fill((0, 0, 0))
+        while playing:
+            if scene:
+                exec(scene)
 
             if skipb_button.draw() == True:
                 index = (index - 1) % len(mp3)
@@ -130,8 +131,6 @@ def play_music(music_folder, mp3, scene):
                 index = (index + 1) % len(mp3)
                 pygame.mixer.music.load(os.path.join(music_folder, mp3[index]))
                 pygame.mixer.music.play()
-            if scene:
-                exec(scene)
 
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
